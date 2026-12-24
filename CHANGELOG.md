@@ -4,6 +4,10 @@ All notable changes to `orbit-ai-observability` are documented here.
 
 ## [0.1.0a1] - Unreleased
 
+### Changed
+
+- Point package metadata source, issue, and documentation links to the Orbit Projects repository.
+
 ### Added
 
 - Added pre-alpha observability development guidance for CI, telemetry privacy, cardinality, and
