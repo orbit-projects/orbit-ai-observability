@@ -6,6 +6,9 @@ All notable changes to `orbit-ai-observability` are documented here.
 
 ### Added
 
+- Added pre-alpha observability development guidance for CI, telemetry privacy, cardinality, and
+  release readiness.
+- Clarified workspace installation and current PyPI status.
 - Established the initial repository boundary and development policy.
 
 ### Changed
