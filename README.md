@@ -1,18 +1,21 @@
 # Orbit AI Observability
 
-Operational visibility contracts and adapters for AI workloads.
+Orbit AI Observability is an unimplemented pre-alpha package scaffold.
 
 ## Scope
 
-Instrument model calls, token usage, latency, errors, RAG, and workflows. Integrate with Orbit tracing, metrics, and logging through optional adapters.
+The intended responsibility is opt-in telemetry for AI workloads. The current package does not
+instrument model calls, emit traces or metrics, or provide exporters and adapters.
 
 ## Architecture
 
-See [the architecture guide](docs/architecture.md) for ownership, contracts, security boundaries, and planned integration points. This package follows Orbit's plugin-first design: contracts stay provider-neutral, optional implementations remain replaceable, and provider credentials are never embedded in source or examples.
+See [the architecture guide](docs/architecture.md) for the implementation status and deferred
+boundary.
 
 ## Status
 
-This repository is in pre-alpha development. The README and architecture guide define the intended boundary; they do not claim that every listed capability is implemented. Release notes and tests identify the behavior that is available in each version.
+This repository is in pre-alpha development. Its only runtime export is `__version__`; it currently
+provides no observability behavior and should not be selected as a telemetry integration.
 
 ## Installation
 
@@ -20,7 +23,7 @@ The package is not currently published to PyPI and targets Python 3.11 through 3
 workspace root, install the local projects in editable mode:
 
 ```bash
-python -m pip install -e ./orbit-ai -e ./orbit-ai-observability
+python -m pip install -e './orbit-ai-observability[dev]'
 ```
 
 ## Development
