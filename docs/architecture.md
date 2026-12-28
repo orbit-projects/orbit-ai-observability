@@ -1,23 +1,15 @@
 # Architecture
 
-## Purpose and ownership
+## Current implementation
 
-Instrument model calls, token usage, latency, errors, RAG, and workflows. Integrate with Orbit tracing, metrics, and logging through optional adapters.
+The package currently exports only its version string. It has no instrumentation, telemetry
+contracts, exporters, or integration with the `orbit-ai` contracts. Runtime dependencies are not
+declared because no runtime implementation uses them.
 
-This repository owns the named boundary above. It depends on `orbit-ai` for shared AI contracts when needed and must not copy those contracts into a private parallel namespace. Provider-specific behavior, credentials, transport details, and vendor error translation belong in provider adapters.
+## Intended boundary
 
-## Contract principles
+Future instrumentation should be opt-in and avoid recording prompts, completions, tool arguments,
+credentials, or raw provider errors by default. Metric attributes must be bounded to avoid sensitive
+data exposure and unbounded cardinality. Provider and exporter adapters should remain optional.
 
-- Use typed, validated Pydantic v2 models at public data boundaries where validation is required.
-- Make ownership, cancellation, retries, timeouts, resource cleanup, and error redaction explicit.
-- Keep network services and provider SDKs out of deterministic unit tests.
-- Use capability interfaces and small adapters so applications can replace providers.
-- Version public contracts deliberately and document compatibility changes.
-
-## Security boundary
-
-Treat prompts, documents, model output, tool results, and provider errors as untrusted input. Do not log secrets, raw credentials, or sensitive prompt and response content by default. Any operation that can invoke tools, spend provider credits, or transmit user data must be explicit and bounded.
-
-## Integration
-
-Applications compose this package with Orbit's existing vector, search, secret, tracing, metrics, and runtime packages where relevant. Dependencies remain optional unless this package cannot fulfill its documented contract without them. Cross-repository integration tests must use local fakes by default; live tests require an explicit marker and documented credentials.
+No telemetry or privacy behavior is currently provided by this package.
