@@ -6,6 +6,7 @@ All notable changes to `orbit-ai-observability` are documented here.
 
 ### Changed
 
+- Remove workspace-specific development commands and current registry-status wording.
 - Clarified that no observability behavior is implemented and removed unused runtime dependencies
   and the matching CI checkout.
 
