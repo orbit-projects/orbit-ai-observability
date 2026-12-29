@@ -49,7 +49,6 @@ workspace packages and audits installed non-editable dependencies.
 
 ## Release readiness
 
-The project has not been published to PyPI. Before a release, compare documented signals to actual
-implementation, run the full Python matrix, build and inspect wheel and source archive contents,
-and review telemetry privacy and exporter compatibility. Do not advertise PyPI installation until
-a published artifact is verified there.
+Before a release, compare documented signals to actual implementation, run the full Python matrix,
+build and inspect wheel and source archive contents, and review telemetry privacy and exporter
+compatibility.
